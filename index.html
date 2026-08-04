@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Bhargav's Watering Services</title>
+<link rel="icon" type="image/png" href="images/logo.png">
 
 <style>
 /* ===== GLOBAL STYLES ===== */
@@ -168,6 +169,37 @@ section {
 }
 
 
+/* ===== WEATHER WIDGET ===== */
+
+.weather-box {
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    text-align:center;
+    max-width:500px;
+    margin:auto;
+}
+
+.weather-box h3 {
+    color:#2e7d32;
+    font-size:28px;
+}
+
+.weather-info {
+    font-size:20px;
+    margin:15px;
+}
+
+.weather-message {
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:15px;
+    color:#1b5e20;
+    font-weight:bold;
+}
+
+
 /* ===== FOOTER ===== */
 
 footer {
@@ -211,7 +243,7 @@ nav ul {
 <nav>
 
 <div class="logo">
-🌱 Bhargav's <span>Watering Services</span>
+🌱 Bhargav's <span>Watering Service</span>
 </div>
 
 
@@ -220,6 +252,8 @@ nav ul {
 <li><a href="#home">Home</a></li>
 <li><a href="#services">Services</a></li>
 <li><a href="#pricing">Pricing</a></li>
+<li><a href="#packages">Packages</a></li>
+<li><a href="#weather">Weather</a></li>
 <li><a href="#book">Book Now</a></li>
 <li><a href="#contact">Contact</a></li>
 
@@ -384,8 +418,7 @@ $10 per visit
 </div>
 
 <p>
-✔ One watering visit (per Week)<br>
-✔ Plants (Front yard only)<br>
+✔ Plants<br>
 </p>
 
 </div>
@@ -401,8 +434,7 @@ $20 per visit
 </div>
 
 <p>
-✔ Grass + Plants (Front yard only)<br>
-✔ 3 visits per Week<br>
+✔ Grass + Plants<br>
 </p>
 
 </div>
@@ -419,37 +451,142 @@ $25 per visit
 </div>
 
 <p>
-✔ 5 visits per Week<br>
 ✔ Front Yard and Back Yard (anything that is in your front and back yard)<br>
 </p>
-
-</div>
-
-<div class="card">
-
-<h3>Ultra Premium</h3>
-
-<div class="price">
-$30 per visit
-</div>
-
-<p>
-✔ 7 visits per Week<br>
-✔ Front Yard and Back Yard<br>
-</p>
-
-</div>
 
 </div>
 
 </section>
 
 
+<!-- PACKAGES SECTION -->
+
+<section id="packages">
+
+<h2 class="title">
+🌱 Watering Packages 💧
+</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>🌱 Starter</h3>
+
+<div class="price">
+Only $9.99
+</div>
+
+<p>
+✔ Just Plants<br>
+✔ 1 day of watering<br>
+✔ Perfect for small gardens<br>
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>⭐ Value</h3>
+
+<div class="price">
+Only $24.99
+</div>
+
+<p>
+✔ Grass and Plants (Medium)<br>
+✔ 3 days of watering<br>
+✔ Less than $8.50/day<br>
+✔ Most Popular Package ⭐<br>
+</p>
+
+</div>
 
 
 
 
-<!-- BOOK NOW SECTION -->
+<div class="card">
+
+<h3>🏡 Family</h3>
+
+<div class="price">
+Only $39.99
+</div>
+
+<p>
+✔ Grass and Plants (Large)<br>
+✔ 5 days of watering<br>
+✔ About $8/day<br>
+✔ Great for larger yards<br>
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>✈️ Vacation Care</h3>
+
+<div class="price">
+Only $54.99
+</div>
+
+<p>
+✔ Grass and Plants<br>
+✔ 7 days of watering<br>
+✔ Less than $8/day<br>
+✔ Perfect while traveling<br>
+✔ Daily Updates with photos and videos<br>
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- WEATHER SECTION -->
+
+<section id="weather">
+
+<h2 class="title">
+🌦️ Local Weather Check
+</h2>
+
+
+<div class="weather-box">
+
+<h3>
+Delaware, Ohio Weather 💧
+</h3>
+
+
+<div class="weather-info" id="weatherData">
+Loading weather...
+</div>
+
+<div class="weather-info" id="localTime">
+Checking time...
+</div>
+
+
+<div class="weather-message" id="wateringAdvice">
+Checking watering conditions...
+</div>
+
+
+</div>
+
+</section>
+
 
 <!-- BOOK NOW SECTION -->
 
@@ -619,21 +756,110 @@ button.style.transform = "scale(1)";
 
 const form = document.querySelector("form");
 
+if(form){
 
 form.addEventListener("submit", function(event){
 
-
 event.preventDefault();
 
-
 alert(
-"Thank you for booking with Bhargav's Watering Services! 🌱💧\n\nWe will contact you soon."
+"Thank you for booking with Bhargav's Watering Service! 🌱💧\n\nWe will contact you soon."
 );
-
 
 });
 
+}
 
+// ===== LIVE WEATHER FOR DELAWARE OHIO =====
+
+const latitude = 40.2987;
+const longitude = -83.0679;
+
+
+fetch(
+`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,rain&daily=precipitation_probability_max&temperature_unit=fahrenheit`
+)
+
+.then(response => response.json())
+
+.then(data => {
+
+const temp = data.current.temperature_2m;
+
+const rain = data.daily.precipitation_probability_max[0];
+
+
+document.getElementById("weatherData").innerHTML =
+`
+🌡️ Temperature: ${temp}°F
+<br>
+🌧️ Rain Chance: ${rain}%
+`;
+
+
+
+let advice;
+
+
+if(rain >= 60){
+
+advice =
+"🌧️ Rain expected! Watering may not be needed today.";
+
+}
+
+else if(rain >= 30){
+
+advice =
+"🌦️ Possible rain. Check plants before watering.";
+
+}
+
+else{
+
+advice =
+"☀️ Great watering conditions! Plants may need water.";
+
+}
+
+
+document.getElementById("wateringAdvice").innerHTML = advice;
+
+
+})
+
+.catch(() => {
+
+document.getElementById("weatherData").innerHTML =
+"Weather unavailable";
+
+});
+
+// ===== LIVE TIME FOR DELAWARE OHIO =====
+
+function updateTime(){
+
+const options = {
+    timeZone: "America/New_York",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    hour12: true
+};
+
+
+const time = new Date().toLocaleTimeString("en-US", options);
+
+
+document.getElementById("localTime").innerHTML =
+`🕒 Local Time: ${time}`;
+
+}
+
+
+updateTime();
+
+setInterval(updateTime, 1000);
 
 </script>
 
